@@ -1,8 +1,8 @@
 use crate::{
     Server,
-    auth::{GameProfile, KeyStore},
+    auth::{GameProfile, KeyStore, SessionKeys},
     entity::Player,
-    network::{reader::StreamReader, writer::StreamWriter},
+    network::{listener::login::LoginPhase, reader::StreamReader, writer::StreamWriter},
     protocol::{
         ProtocolState,
         encode::{EncodeError, PacketWrite as _, packet_id},
@@ -41,8 +41,7 @@ pub struct Connection {
     state: RwLock<ProtocolState>,
     pub(crate) game_profile: Mutex<Option<GameProfile>>,
     pub(crate) key_store: Arc<KeyStore>,
-    pub(crate) verify_token: Mutex<[u8; 4]>,
-    pub(crate) pending_secret: Mutex<Option<Vec<u8>>>,
+    pub(crate) login_phase: Mutex<LoginPhase>,
     pub(crate) player: Mutex<Option<Player>>,
     closed: AtomicBool,
     shutdown: tokio::sync::Notify,
@@ -64,8 +63,7 @@ impl Connection {
             state: RwLock::new(ProtocolState::Handshake),
             game_profile: Mutex::new(None),
             key_store: server.key_store().clone(),
-            verify_token: Mutex::new([0; 4]),
-            pending_secret: Mutex::new(None),
+            login_phase: Mutex::new(LoginPhase::Start),
             player: Mutex::new(None),
             closed: AtomicBool::new(false),
             shutdown: tokio::sync::Notify::new(),
@@ -117,9 +115,10 @@ impl Connection {
         self.sreader.lock().await.set_compression(threshold);
     }
 
-    pub async fn set_encryption(&self, shared_secret: &[u8]) {
-        self.sreader.lock().await.set_encryption(shared_secret);
-        self.swriter.lock().await.set_encryption(shared_secret);
+    pub async fn set_encryption(&self, keys: &SessionKeys) {
+        let (decrypt, encrypt) = keys.cipher_keys();
+        self.sreader.lock().await.set_encryption(&decrypt);
+        self.swriter.lock().await.set_encryption(&encrypt);
     }
 
     pub async fn read_loop(self: Arc<Self>) {

@@ -9,7 +9,7 @@ use serde::{Deserialize, Serialize};
 pub struct Consumable {
     consume_seconds: f32,
     animation: i32, // VarInt Enum
-    sound: (),      // IdOr SoundEvent
+    sound: (),      // Option<Id or SoundEvent>
     has_consume_particles: bool,
     effects: Vec<ConsumeEffect>, // Vec<ConsumeEffect>
 }

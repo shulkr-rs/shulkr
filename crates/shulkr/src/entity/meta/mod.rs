@@ -334,7 +334,7 @@ macro_rules! encode {
 }
 
 define_types! {
-    const BOOL: ValueType<bool> = ValueType::new(-1);
+    const BOOL: ValueType<bool> = ValueType::new(8);
     const FLOAT: ValueType<f32> = ValueType::new(3);
 
     const BYTE: ValueType<u8> = ValueType::new(0);
@@ -342,7 +342,7 @@ define_types! {
     const VAR_LONG: ValueType<i64, VarLong> = ValueType::new(2);
 
     const OPTIONAL_TEXT_COMPONENT: ValueType<Option<TextComponent>> = ValueType::new(6);
-    const OPTIONAL_POSITION: ValueType<Option<BlockPosition>> = ValueType::new(7);
+    const OPTIONAL_POSITION: ValueType<Option<BlockPosition>> = ValueType::new(11);
     const OPTIONAL_LIVING_ENTITY: ValueType<Option<Uuid>> = ValueType::new(13);
     const VILLAGER_DATA: ValueType<VillagerData> = ValueType::new(18);
     const OPTIONAL_VAR_INT: ValueType<Option<i32>, Option<VarInt>> = ValueType::new(19);
@@ -358,8 +358,8 @@ define_types! {
     const CHICKEN_VARIANT: ValueType<RegistryKey<ChickenVariant>> = ValueType::new(30);
     const CHICKEN_SOUND_VARIANT: ValueType<RegistryKey<ChickenSoundVariant>> = ValueType::new(31);
 
-    const COPPER_GOLEM_STATE: ValueType<CopperGolemState> = ValueType::new(32);
-    const WEATHERING_COPPER_STATE: ValueType<WeatheringCopperState> = ValueType::new(33);
+    const COPPER_GOLEM_STATE: ValueType<CopperGolemState> = ValueType::new(37);
+    const WEATHERING_COPPER_STATE: ValueType<WeatheringCopperState> = ValueType::new(38);
 
     const RESOLVABLE_PROFILE: ValueType<ResolvableProfile> = ValueType::new(41);
     const HUMANOID_ARM: ValueType<MainHand> = ValueType::new(42);

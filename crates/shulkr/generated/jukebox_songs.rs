@@ -14,6 +14,7 @@ impl JukeboxSong {
     pub const CREATOR: RegistryKey<JukeboxSong> = RegistryKey::const_vanilla("creator");
     pub const CREATOR_MUSIC_BOX: RegistryKey<JukeboxSong> = RegistryKey::const_vanilla("creator_music_box");
     pub const FAR: RegistryKey<JukeboxSong> = RegistryKey::const_vanilla("far");
+    pub const FLURRY: RegistryKey<JukeboxSong> = RegistryKey::const_vanilla("flurry");
     pub const LAVA_CHICKEN: RegistryKey<JukeboxSong> = RegistryKey::const_vanilla("lava_chicken");
     pub const MALL: RegistryKey<JukeboxSong> = RegistryKey::const_vanilla("mall");
     pub const MELLOHI: RegistryKey<JukeboxSong> = RegistryKey::const_vanilla("mellohi");

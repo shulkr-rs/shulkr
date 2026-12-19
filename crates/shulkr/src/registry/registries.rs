@@ -40,6 +40,7 @@ pub fn register_all() {
         load_json(&DECORATED_POT_PATTERN);
         load_json(&PREDICATE);
         load_json(&BLOCK_SOUND_SET);
+        load_json(&DISPENSE_BEHAVIOR);
     });
 }
 
@@ -92,3 +93,5 @@ pub static DECORATED_POT_PATTERN: Registry<DecoratedPotPattern> =
     Registry::new("minecraft:decorated_pot_pattern");
 pub static PREDICATE: Registry<Predicate> = Registry::new("minecraft:predicate");
 pub static BLOCK_SOUND_SET: Registry<BlockSoundSet> = Registry::new("minecraft:block_sound_set");
+pub static DISPENSE_BEHAVIOR: Registry<Vec<DispenseBehavior>> =
+    Registry::new("minecraft:dispense_behavior");

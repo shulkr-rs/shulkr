@@ -1,6 +1,6 @@
 use crate::{
     auth::{AuthMode, GameProfile, Property},
-    network::client::Connection,
+    network::{client::Connection, listener::login::LoginPhase},
     protocol::{
         decode::PacketRead as _,
         packet::{LoginPluginRequestPacket, LoginPluginResponsePacket},
@@ -13,6 +13,7 @@ const VELOCITY_PLAYER_INFO_ID: i32 = 1;
 const VELOCITY_CHANNEL: Key = Key::const_new("velocity", "player_info");
 
 pub(super) fn login_velocity(conn: &Connection) {
+    *conn.login_phase.lock() = LoginPhase::Velocity;
     conn.send_packet(&LoginPluginRequestPacket {
         message_id: VELOCITY_PLAYER_INFO_ID,
         channel: VELOCITY_CHANNEL,

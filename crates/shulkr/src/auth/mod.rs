@@ -1,10 +1,13 @@
 mod error;
 mod key_store;
 mod profile;
+mod session_keys;
 
 pub use error::Error;
 pub use key_store::KeyStore;
+pub(crate) use key_store::SERVER_NAME;
 pub use profile::*;
+pub use session_keys::{CipherKey, SessionKeys};
 
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub enum AuthMode {

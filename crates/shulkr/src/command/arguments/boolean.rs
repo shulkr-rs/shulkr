@@ -16,7 +16,10 @@ impl BoolArg {
 
 impl Arg for BoolArg {
     type Value = bool;
-    const ID: i32 = 0;
+
+    fn id(&self) -> i32 {
+        4
+    }
 
     fn parse(&self, reader: &mut StringReader) -> Result<bool, Error> {
         reader.read_boolean()

@@ -115,7 +115,6 @@ fn handle_acknowledge_finish_config(
         dimension_name: dimension.into(),
         game_mode: GameMode::Survival,
         previous_game_mode: None,
-        is_debug: false,
         is_flat: false,
         death_location: None,
         portal_cooldown: 4,

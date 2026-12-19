@@ -9,6 +9,7 @@ use crate::{
 
 #[derive(Debug, Clone)]
 pub struct TooltipDisplay {
+    split_lines: bool,
     hide_toolip: bool,
     hidden_components: Vec<AnyDataComponent>,
 }
@@ -16,12 +17,14 @@ pub struct TooltipDisplay {
 impl DataType for TooltipDisplay {
     fn decode<R: PacketRead>(r: &mut R) -> Result<Self, DecodeError> {
         Ok(Self {
+            split_lines: r.read_bool()?,
             hide_toolip: r.read_bool()?,
             hidden_components: r.read_array(|r| AnyDataComponent::decode(r))?,
         })
     }
 
     fn encode<W: PacketWrite>(w: &mut W, this: &Self) -> Result<(), EncodeError> {
+        w.write_bool(this.split_lines)?;
         w.write_bool(this.hide_toolip)?;
         w.write_array(&this.hidden_components, |w, v| {
             AnyDataComponent::encode(w, v)

@@ -29,6 +29,7 @@ impl BlockSoundSet {
     pub const CHERRY_WOOD: RegistryKey<BlockSoundSet> = RegistryKey::const_vanilla("cherry_wood");
     pub const CHERRY_WOOD_HANGING_SIGN: RegistryKey<BlockSoundSet> = RegistryKey::const_vanilla("cherry_wood_hanging_sign");
     pub const CHISELED_BOOKSHELF: RegistryKey<BlockSoundSet> = RegistryKey::const_vanilla("chiseled_bookshelf");
+    pub const CHISELED_SOULSHALE: RegistryKey<BlockSoundSet> = RegistryKey::const_vanilla("chiseled_soulshale");
     pub const CINNABAR: RegistryKey<BlockSoundSet> = RegistryKey::const_vanilla("cinnabar");
     pub const COBWEB: RegistryKey<BlockSoundSet> = RegistryKey::const_vanilla("cobweb");
     pub const COPPER: RegistryKey<BlockSoundSet> = RegistryKey::const_vanilla("copper");
@@ -45,6 +46,7 @@ impl BlockSoundSet {
     pub const DEEPSLATE_TILES: RegistryKey<BlockSoundSet> = RegistryKey::const_vanilla("deepslate_tiles");
     pub const DRIED_GHAST: RegistryKey<BlockSoundSet> = RegistryKey::const_vanilla("dried_ghast");
     pub const DRIPSTONE_BLOCK: RegistryKey<BlockSoundSet> = RegistryKey::const_vanilla("dripstone_block");
+    pub const FIRE: RegistryKey<BlockSoundSet> = RegistryKey::const_vanilla("fire");
     pub const FLOWERING_AZALEA: RegistryKey<BlockSoundSet> = RegistryKey::const_vanilla("flowering_azalea");
     pub const FROGLIGHT: RegistryKey<BlockSoundSet> = RegistryKey::const_vanilla("froglight");
     pub const FROGSPAWN: RegistryKey<BlockSoundSet> = RegistryKey::const_vanilla("frogspawn");
@@ -132,7 +134,6 @@ impl BlockSoundSet {
     pub const TRIAL_SPAWNER: RegistryKey<BlockSoundSet> = RegistryKey::const_vanilla("trial_spawner");
     pub const TUFF: RegistryKey<BlockSoundSet> = RegistryKey::const_vanilla("tuff");
     pub const TUFF_BRICKS: RegistryKey<BlockSoundSet> = RegistryKey::const_vanilla("tuff_bricks");
-    pub const TWISTING_VINES: RegistryKey<BlockSoundSet> = RegistryKey::const_vanilla("twisting_vines");
     pub const VAULT: RegistryKey<BlockSoundSet> = RegistryKey::const_vanilla("vault");
     pub const VINE: RegistryKey<BlockSoundSet> = RegistryKey::const_vanilla("vine");
     pub const WART_BLOCK: RegistryKey<BlockSoundSet> = RegistryKey::const_vanilla("wart_block");

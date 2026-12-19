@@ -73,7 +73,9 @@ pub(crate) fn handle_player_action(player: Player, packet: PlayerActionPacket) {
         PlayerDiggingState::DropItemStack
         | PlayerDiggingState::DropItem
         | PlayerDiggingState::ItemUpdated
-        | PlayerDiggingState::SwapItemInHand => None,
+        | PlayerDiggingState::CancelUseItem
+        | PlayerDiggingState::SwapItemInHand
+        | PlayerDiggingState::Stab => None,
     };
 
     if let Some(destroy_stage) = destroy_stage {

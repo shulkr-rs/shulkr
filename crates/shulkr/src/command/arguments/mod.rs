@@ -20,7 +20,7 @@ use crate::{
 pub trait Arg: Send + Sync + Debug + 'static {
     type Value: Send + Sync + Debug + Clone + 'static;
 
-    const ID: i32;
+    fn id(&self) -> i32;
 
     fn parse(&self, reader: &mut StringReader) -> Result<Self::Value, Error>;
 
@@ -51,7 +51,7 @@ pub trait AnyArg: Send + Sync + Debug {
 
 impl<T: Arg> AnyArg for T {
     fn id(&self) -> i32 {
-        T::ID
+        Arg::id(self)
     }
 
     fn parse_any(&self, reader: &mut StringReader) -> Result<Arc<dyn Any + Send + Sync>, Error> {

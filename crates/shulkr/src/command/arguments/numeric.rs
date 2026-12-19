@@ -59,7 +59,10 @@ macro_rules! numeric_argument {
 
         impl Arg for $name {
             type Value = $value;
-            const ID: i32 = $id;
+
+            fn id(&self) -> i32 {
+                $id
+            }
 
             fn parse(&self, reader: &mut StringReader) -> Result<$value, Error> {
                 let start = reader.cursor();
@@ -113,7 +116,7 @@ numeric_argument!(
     FloatArg,
     "float",
     f32,
-    1,
+    15,
     read = read_float,
     write = write_f32,
     too_low = FLOAT_TOO_LOW,
@@ -125,7 +128,7 @@ numeric_argument!(
     DoubleArg,
     "double",
     f64,
-    2,
+    11,
     read = read_double,
     write = write_f64,
     too_low = DOUBLE_TOO_LOW,
@@ -137,7 +140,7 @@ numeric_argument!(
     IntArg,
     "integer",
     i32,
-    3,
+    24,
     read = read_int,
     write = write_i32,
     too_low = INTEGER_TOO_LOW,
@@ -149,7 +152,7 @@ numeric_argument!(
     LongArg,
     "long",
     i64,
-    4,
+    29,
     read = read_long,
     write = write_i64,
     too_low = LONG_TOO_LOW,

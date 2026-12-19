@@ -1,8 +1,10 @@
 use crate::{
     network::client::Connection,
     protocol::packet::{Tag, TagRegistry},
-    registry::{Registry, registries},
+    registry::{Registry, TagFile, TagLoader, registries},
+    util::Key,
 };
+use std::sync::OnceLock;
 
 pub fn tags<T: Send + Sync>(reg: &Registry<T>) -> TagRegistry {
     let packet_tags: Vec<Tag> = reg
@@ -24,11 +26,35 @@ pub fn tags<T: Send + Sync>(reg: &Registry<T>) -> TagRegistry {
     }
 }
 
+fn item_tags() -> TagRegistry {
+    static TAGS: OnceLock<TagRegistry> = OnceLock::new();
+    TAGS.get_or_init(|| {
+        let mut loader = TagLoader::new();
+        for (path, file) in shulkr_data::load_json::<TagFile>("tags/item") {
+            loader.add(Key::vanilla(path), file);
+        }
+        let tags = loader.build(|key| registries::MATERIAL.get_id(key).is_some());
+        TagRegistry {
+            registry: Key::vanilla("item"),
+            tags: tags
+                .iter()
+                .map(|(name, tag)| Tag {
+                    tag_name: name.clone(),
+                    entries: tag
+                        .keys()
+                        .iter()
+                        .filter_map(|key| registries::MATERIAL.get_id(key).map(i32::from))
+                        .collect(),
+                })
+                .collect(),
+        }
+    })
+    .clone()
+}
+
 #[rustfmt::skip]
 pub(super) fn send_registries(c: &Connection) {
-
-        use crate::protocol::packet::RegistryDataPacket;
-
+    use crate::protocol::packet::RegistryDataPacket;
 
     c.send_packet(&RegistryDataPacket::from(&registries::CAT_VARIANT));
     c.send_packet(&RegistryDataPacket::from(&registries::CAT_SOUND_VARIANT));
@@ -58,6 +84,7 @@ pub(super) fn send_registries(c: &Connection) {
     c.send_packet(&RegistryDataPacket::from(&registries::DECORATED_POT_PATTERN));
     c.send_packet(&RegistryDataPacket::from(&registries::PREDICATE));
     c.send_packet(&RegistryDataPacket::from(&registries::BLOCK_SOUND_SET));
+    c.send_packet(&RegistryDataPacket::from(&registries::DISPENSE_BEHAVIOR));
 }
 
 pub(super) fn send_registry_tags(c: &Connection) {
@@ -71,6 +98,9 @@ pub(super) fn send_registry_tags(c: &Connection) {
             tags(&registries::INSTRUMENT),
             tags(&registries::PAINTING_VARIANT),
             tags(&registries::BLOCK),
+            tags(&registries::ENTITY_TYPE),
+            tags(&registries::BLOCK_SOUND_SET),
+            item_tags(),
         ],
     });
 }

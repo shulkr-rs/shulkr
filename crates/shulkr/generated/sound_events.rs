@@ -170,7 +170,6 @@ impl SoundEvent {
     pub const BLOCK_BUBBLE_COLUMN_UPWARDS_INSIDE: SoundEvent = SoundEvent::new();
     pub const BLOCK_BUBBLE_COLUMN_WHIRLPOOL_AMBIENT: SoundEvent = SoundEvent::new();
     pub const BLOCK_BUBBLE_COLUMN_WHIRLPOOL_INSIDE: SoundEvent = SoundEvent::new();
-    pub const UI_HUD_BUBBLE_POP: SoundEvent = SoundEvent::new();
     pub const ITEM_BUCKET_EMPTY: SoundEvent = SoundEvent::new();
     pub const ITEM_BUCKET_EMPTY_AXOLOTL: SoundEvent = SoundEvent::new();
     pub const ITEM_BUCKET_EMPTY_FISH: SoundEvent = SoundEvent::new();
@@ -568,6 +567,7 @@ impl SoundEvent {
     pub const ENTITY_HAPPY_GHAST_DEATH: SoundEvent = SoundEvent::new();
     pub const ENTITY_HAPPY_GHAST_HURT: SoundEvent = SoundEvent::new();
     pub const ENTITY_HAPPY_GHAST_RIDING: SoundEvent = SoundEvent::new();
+    pub const UI_HUD_BUBBLE_POP: SoundEvent = SoundEvent::new();
     pub const BLOCK_TRIAL_SPAWNER_SPAWN_MOB: SoundEvent = SoundEvent::new();
     pub const BLOCK_TRIAL_SPAWNER_ABOUT_TO_SPAWN_ITEM: SoundEvent = SoundEvent::new();
     pub const BLOCK_TRIAL_SPAWNER_SPAWN_ITEM: SoundEvent = SoundEvent::new();
@@ -722,6 +722,7 @@ impl SoundEvent {
     pub const MUSIC_DISC_CAT: SoundEvent = SoundEvent::new();
     pub const MUSIC_DISC_CHIRP: SoundEvent = SoundEvent::new();
     pub const MUSIC_DISC_FAR: SoundEvent = SoundEvent::new();
+    pub const MUSIC_DISC_FLURRY: SoundEvent = SoundEvent::new();
     pub const MUSIC_DISC_LAVA_CHICKEN: SoundEvent = SoundEvent::new();
     pub const MUSIC_DISC_MALL: SoundEvent = SoundEvent::new();
     pub const MUSIC_DISC_MELLOHI: SoundEvent = SoundEvent::new();
@@ -854,6 +855,7 @@ impl SoundEvent {
     pub const ENTITY_PARROT_IMITATE_ENDER_DRAGON: SoundEvent = SoundEvent::new();
     pub const ENTITY_PARROT_IMITATE_ENDERMITE: SoundEvent = SoundEvent::new();
     pub const ENTITY_PARROT_IMITATE_EVOKER: SoundEvent = SoundEvent::new();
+    pub const ENTITY_PARROT_IMITATE_FROSTBITE: SoundEvent = SoundEvent::new();
     pub const ENTITY_PARROT_IMITATE_GHAST: SoundEvent = SoundEvent::new();
     pub const ENTITY_PARROT_IMITATE_GUARDIAN: SoundEvent = SoundEvent::new();
     pub const ENTITY_PARROT_IMITATE_HOGLIN: SoundEvent = SoundEvent::new();
@@ -1412,6 +1414,8 @@ impl SoundEvent {
     pub const ENTITY_FROSTBITE_DEATH: SoundEvent = SoundEvent::new();
     pub const ENTITY_FROSTBITE_HURT: SoundEvent = SoundEvent::new();
     pub const ENTITY_FROSTBITE_STEP: SoundEvent = SoundEvent::new();
+    pub const ENTITY_FROSTBITE_THROW: SoundEvent = SoundEvent::new();
+    pub const BLOCK_ICE_CRYSTAL_AMBIENT: SoundEvent = SoundEvent::new();
     pub const BLOCK_ICICLE_LAND: SoundEvent = SoundEvent::new();
     pub const ENTITY_ICE_BALL_BREAK: SoundEvent = SoundEvent::new();
     pub const ENTITY_ICE_BALL_THROW: SoundEvent = SoundEvent::new();
@@ -2019,6 +2023,11 @@ impl SoundEvent {
     pub const BLOCK_ICE_CRYSTAL_PLACE: SoundEvent = SoundEvent::new();
     pub const BLOCK_ICE_CRYSTAL_HIT: SoundEvent = SoundEvent::new();
     pub const BLOCK_ICE_CRYSTAL_FALL: SoundEvent = SoundEvent::new();
+    pub const BLOCK_CHISELED_SOULSHALE_BREAK: SoundEvent = SoundEvent::new();
+    pub const BLOCK_CHISELED_SOULSHALE_STEP: SoundEvent = SoundEvent::new();
+    pub const BLOCK_CHISELED_SOULSHALE_PLACE: SoundEvent = SoundEvent::new();
+    pub const BLOCK_CHISELED_SOULSHALE_HIT: SoundEvent = SoundEvent::new();
+    pub const BLOCK_CHISELED_SOULSHALE_FALL: SoundEvent = SoundEvent::new();
     pub const BLOCK_LILY_PAD_PLACE: SoundEvent = SoundEvent::new();
     pub const BLOCK_BAMBOO_SAPLING_BREAK: SoundEvent = SoundEvent::new();
     pub const BLOCK_BAMBOO_SAPLING_PLACE: SoundEvent = SoundEvent::new();
@@ -2215,7 +2224,6 @@ pub(crate) fn register_all(registry: &Registry<SoundEvent>) {
     register("minecraft:block.bubble_column.upwards_inside", SoundEvent::BLOCK_BUBBLE_COLUMN_UPWARDS_INSIDE);
     register("minecraft:block.bubble_column.whirlpool_ambient", SoundEvent::BLOCK_BUBBLE_COLUMN_WHIRLPOOL_AMBIENT);
     register("minecraft:block.bubble_column.whirlpool_inside", SoundEvent::BLOCK_BUBBLE_COLUMN_WHIRLPOOL_INSIDE);
-    register("minecraft:ui.hud.bubble_pop", SoundEvent::UI_HUD_BUBBLE_POP);
     register("minecraft:item.bucket.empty", SoundEvent::ITEM_BUCKET_EMPTY);
     register("minecraft:item.bucket.empty_axolotl", SoundEvent::ITEM_BUCKET_EMPTY_AXOLOTL);
     register("minecraft:item.bucket.empty_fish", SoundEvent::ITEM_BUCKET_EMPTY_FISH);
@@ -2613,6 +2621,7 @@ pub(crate) fn register_all(registry: &Registry<SoundEvent>) {
     register("minecraft:entity.happy_ghast.death", SoundEvent::ENTITY_HAPPY_GHAST_DEATH);
     register("minecraft:entity.happy_ghast.hurt", SoundEvent::ENTITY_HAPPY_GHAST_HURT);
     register("minecraft:entity.happy_ghast.riding", SoundEvent::ENTITY_HAPPY_GHAST_RIDING);
+    register("minecraft:ui.hud.bubble_pop", SoundEvent::UI_HUD_BUBBLE_POP);
     register("minecraft:block.trial_spawner.spawn_mob", SoundEvent::BLOCK_TRIAL_SPAWNER_SPAWN_MOB);
     register("minecraft:block.trial_spawner.about_to_spawn_item", SoundEvent::BLOCK_TRIAL_SPAWNER_ABOUT_TO_SPAWN_ITEM);
     register("minecraft:block.trial_spawner.spawn_item", SoundEvent::BLOCK_TRIAL_SPAWNER_SPAWN_ITEM);
@@ -2767,6 +2776,7 @@ pub(crate) fn register_all(registry: &Registry<SoundEvent>) {
     register("minecraft:music_disc.cat", SoundEvent::MUSIC_DISC_CAT);
     register("minecraft:music_disc.chirp", SoundEvent::MUSIC_DISC_CHIRP);
     register("minecraft:music_disc.far", SoundEvent::MUSIC_DISC_FAR);
+    register("minecraft:music_disc.flurry", SoundEvent::MUSIC_DISC_FLURRY);
     register("minecraft:music_disc.lava_chicken", SoundEvent::MUSIC_DISC_LAVA_CHICKEN);
     register("minecraft:music_disc.mall", SoundEvent::MUSIC_DISC_MALL);
     register("minecraft:music_disc.mellohi", SoundEvent::MUSIC_DISC_MELLOHI);
@@ -2899,6 +2909,7 @@ pub(crate) fn register_all(registry: &Registry<SoundEvent>) {
     register("minecraft:entity.parrot.imitate.ender_dragon", SoundEvent::ENTITY_PARROT_IMITATE_ENDER_DRAGON);
     register("minecraft:entity.parrot.imitate.endermite", SoundEvent::ENTITY_PARROT_IMITATE_ENDERMITE);
     register("minecraft:entity.parrot.imitate.evoker", SoundEvent::ENTITY_PARROT_IMITATE_EVOKER);
+    register("minecraft:entity.parrot.imitate.frostbite", SoundEvent::ENTITY_PARROT_IMITATE_FROSTBITE);
     register("minecraft:entity.parrot.imitate.ghast", SoundEvent::ENTITY_PARROT_IMITATE_GHAST);
     register("minecraft:entity.parrot.imitate.guardian", SoundEvent::ENTITY_PARROT_IMITATE_GUARDIAN);
     register("minecraft:entity.parrot.imitate.hoglin", SoundEvent::ENTITY_PARROT_IMITATE_HOGLIN);
@@ -3457,6 +3468,8 @@ pub(crate) fn register_all(registry: &Registry<SoundEvent>) {
     register("minecraft:entity.frostbite.death", SoundEvent::ENTITY_FROSTBITE_DEATH);
     register("minecraft:entity.frostbite.hurt", SoundEvent::ENTITY_FROSTBITE_HURT);
     register("minecraft:entity.frostbite.step", SoundEvent::ENTITY_FROSTBITE_STEP);
+    register("minecraft:entity.frostbite.throw", SoundEvent::ENTITY_FROSTBITE_THROW);
+    register("minecraft:block.ice_crystal.ambient", SoundEvent::BLOCK_ICE_CRYSTAL_AMBIENT);
     register("minecraft:block.icicle.land", SoundEvent::BLOCK_ICICLE_LAND);
     register("minecraft:entity.ice_ball.break", SoundEvent::ENTITY_ICE_BALL_BREAK);
     register("minecraft:entity.ice_ball.throw", SoundEvent::ENTITY_ICE_BALL_THROW);
@@ -4064,6 +4077,11 @@ pub(crate) fn register_all(registry: &Registry<SoundEvent>) {
     register("minecraft:block.ice_crystal.place", SoundEvent::BLOCK_ICE_CRYSTAL_PLACE);
     register("minecraft:block.ice_crystal.hit", SoundEvent::BLOCK_ICE_CRYSTAL_HIT);
     register("minecraft:block.ice_crystal.fall", SoundEvent::BLOCK_ICE_CRYSTAL_FALL);
+    register("minecraft:block.chiseled_soulshale.break", SoundEvent::BLOCK_CHISELED_SOULSHALE_BREAK);
+    register("minecraft:block.chiseled_soulshale.step", SoundEvent::BLOCK_CHISELED_SOULSHALE_STEP);
+    register("minecraft:block.chiseled_soulshale.place", SoundEvent::BLOCK_CHISELED_SOULSHALE_PLACE);
+    register("minecraft:block.chiseled_soulshale.hit", SoundEvent::BLOCK_CHISELED_SOULSHALE_HIT);
+    register("minecraft:block.chiseled_soulshale.fall", SoundEvent::BLOCK_CHISELED_SOULSHALE_FALL);
     register("minecraft:block.lily_pad.place", SoundEvent::BLOCK_LILY_PAD_PLACE);
     register("minecraft:block.bamboo_sapling.break", SoundEvent::BLOCK_BAMBOO_SAPLING_BREAK);
     register("minecraft:block.bamboo_sapling.place", SoundEvent::BLOCK_BAMBOO_SAPLING_PLACE);

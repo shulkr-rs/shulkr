@@ -1,5 +1,5 @@
 use crate::{
-    auth::{self, AuthMode, GameProfile},
+    auth::{self, AuthMode, GameProfile, SERVER_NAME, SessionKeys},
     network::{
         client::Connection,
         listener::login::velocity::{login_velocity, parse_velocity_response},
@@ -13,10 +13,32 @@ use crate::{
             LoginStartPacket, LoginSuccessPacket, OptionsAppliedPacket, SetCompressionPacket,
         },
     },
+    version::PROTOCOL_VERSION,
 };
 use std::{io::Cursor, sync::Arc};
 
 mod velocity;
+
+const COMPRESSION_THRESHOLD: i32 = 256;
+
+#[derive(Default)]
+pub(crate) enum LoginPhase {
+    #[default]
+    Start,
+    KeyExchange { salt: i64 },
+    Velocity,
+    Encrypting {
+        keys: Box<SessionKeys>,
+        game_profile: GameProfile,
+    },
+    Joining,
+}
+
+impl LoginPhase {
+    fn take(&mut self) -> Self {
+        std::mem::take(self)
+    }
+}
 
 #[rustfmt::skip]
 pub async fn handle_packet(client: Arc<Connection>, id: i32, data: &mut Cursor<&[u8]>) -> Result<(), DecodeError> {
@@ -58,23 +80,21 @@ async fn login_offline(client: Arc<Connection>, mut game_profile: GameProfile) {
 }
 
 fn login_online(conn: &Connection) {
-    let verify_token: [u8; 4] = rand::random();
-    *conn.verify_token.lock() = verify_token;
+    let salt = rand::random();
+    *conn.login_phase.lock() = LoginPhase::KeyExchange { salt };
 
     conn.send_packet(&EncryptionRequestPacket {
-        server_id: String::new(),
+        salt,
+        server_name: SERVER_NAME.to_string(),
         public_key: conn.key_store.public_key.clone(),
-        verify_token: Box::new(verify_token),
         should_authenticate: true,
     });
 }
 
-const COMPRESSION_THRESHOLD: i32 = 256;
-
 async fn finish_login(client: Arc<Connection>, game_profile: GameProfile) {
     *client.game_profile.lock() = Some(game_profile.clone());
+    *client.login_phase.lock() = LoginPhase::Joining;
 
-    // Compression is only switched on once the client acknowledges the login.
     client.send_packet(&SetCompressionPacket {
         threshold: COMPRESSION_THRESHOLD,
     });
@@ -86,33 +106,52 @@ async fn finish_login(client: Arc<Connection>, game_profile: GameProfile) {
 }
 
 async fn handle_encryption_response(client: Arc<Connection>, packet: EncryptionResponsePacket) {
-    let shared_secret = client.key_store.decrypt(&packet.shared_secret).unwrap();
+    let LoginPhase::KeyExchange { salt } = client.login_phase.lock().take() else {
+        return client.kick("Unexpected key packet");
+    };
 
     let username = client.game_profile.lock().as_ref().unwrap().name.clone();
-    let hash = client.key_store.digest_secret(&shared_secret);
-    let game_profile = auth::authenthicate(&username, &hash, None).unwrap();
+    let keys = client
+        .key_store
+        .exchange(&packet.public_key, &username, PROTOCOL_VERSION, salt)
+        .ok()
+        .filter(|keys| keys.verify(&packet.signature));
+    let Some(keys) = keys else {
+        tracing::warn!("Key exchange with {username} failed");
+        return client.kick("Failed to exchange keys");
+    };
 
-    *client.game_profile.lock() = Some(game_profile);
-    *client.pending_secret.lock() = Some(shared_secret);
+    let game_profile = match auth::authenthicate(&username, keys.server_id(), None) {
+        Ok(game_profile) => game_profile,
+        Err(err) => {
+            tracing::warn!("Failed to authenticate {username}: {err}");
+            return client.kick("Failed to verify username");
+        }
+    };
 
-    // Encryption is only switched on once the client confirms it applied it.
+    *client.login_phase.lock() = LoginPhase::Encrypting {
+        keys: Box::new(keys),
+        game_profile,
+    };
     client.send_packet(&ApplyOptionsPacket {
         options: ConnectionOptions::ENCRYPTION,
     });
 }
 
 async fn handle_options_applied(client: Arc<Connection>, _packet: OptionsAppliedPacket) {
-    let Some(shared_secret) = client.pending_secret.lock().take() else {
-        client.kick("Unexpected options acknowledgement.");
-        return;
+    let LoginPhase::Encrypting { keys, game_profile } = client.login_phase.lock().take() else {
+        return client.kick("Unexpected options applied packet");
     };
-    client.set_encryption(&shared_secret).await;
 
-    let game_profile = client.game_profile.lock().clone().unwrap();
+    client.set_encryption(&keys).await;
     finish_login(client, game_profile).await;
 }
 
 async fn handle_login_acknowledged(client: Arc<Connection>, _packet: LoginAcknowledgePacket) {
+    let LoginPhase::Joining = client.login_phase.lock().take() else {
+        return client.kick("Unexpected login acknowledgement");
+    };
+
     client.set_compression(COMPRESSION_THRESHOLD).await;
     client.set_state(ProtocolState::Config);
 }
@@ -120,9 +159,9 @@ async fn handle_login_acknowledged(client: Arc<Connection>, _packet: LoginAcknow
 fn handle_cookie_response(_client: Arc<Connection>) {}
 
 async fn handle_login_plugin_response(client: Arc<Connection>, packet: LoginPluginResponsePacket) {
-    if !matches!(client.server().auth_mode(), AuthMode::Velocity(_)) {
-        return;
-    }
+    let LoginPhase::Velocity = client.login_phase.lock().take() else {
+        return client.kick("Unexpected plugin response");
+    };
 
     match parse_velocity_response(&client, packet) {
         Ok(game_profile) => finish_login(client, game_profile).await,

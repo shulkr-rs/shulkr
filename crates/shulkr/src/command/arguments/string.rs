@@ -1,7 +1,4 @@
-use crate::{
-    command::{arguments::Arg, error::Error, string_reader::StringReader},
-    protocol::encode::{EncodeError, PacketWrite},
-};
+use crate::command::{arguments::Arg, error::Error, string_reader::StringReader};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum StringBehaviour {
@@ -89,7 +86,14 @@ impl StringArg {
 
 impl Arg for StringArg {
     type Value = String;
-    const ID: i32 = 5;
+
+    fn id(&self) -> i32 {
+        match self.behaviour {
+            StringBehaviour::SingleWord => 62,
+            StringBehaviour::QuotablePhrase => 42,
+            StringBehaviour::GreedyPhrase => 20,
+        }
+    }
 
     fn parse(&self, reader: &mut StringReader) -> Result<String, Error> {
         match self.behaviour {
@@ -101,10 +105,6 @@ impl Arg for StringArg {
                 Ok(text)
             }
         }
-    }
-
-    fn encode_properties<W: PacketWrite>(&self, w: &mut W) -> Result<(), EncodeError> {
-        w.write_varint(self.behaviour as i32)
     }
 
     fn examples(&self) -> Vec<String> {

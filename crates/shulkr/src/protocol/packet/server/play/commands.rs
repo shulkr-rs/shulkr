@@ -9,7 +9,7 @@ use crate::{
         encode::{Encode, EncodeError, PacketWrite},
         packet::{Packet, ServerPacket},
     },
-    util::{HashMap, Key},
+    util::HashMap,
 };
 
 const NODE_TYPE_ROOT: u8 = 0x00;
@@ -19,7 +19,7 @@ const FLAG_EXECUTABLE: u8 = 0x04;
 const FLAG_HAS_REDIRECT: u8 = 0x08;
 const FLAG_HAS_SUGGESTIONS_TYPE: u8 = 0x10;
 
-const ASK_SERVER: Key = Key::const_vanilla("ask_server");
+const SUGGESTION_ASK_SERVER: i32 = 0;
 
 #[derive(Debug, Clone)]
 pub struct CommandsPacket {
@@ -71,7 +71,7 @@ struct WireNode {
     name: Option<String>,
     parser: Option<(i32, Vec<u8>)>,
     redirect: Option<i32>,
-    suggestions_type: Option<Key>,
+    suggestions_type: Option<i32>,
 }
 
 impl WireNode {
@@ -109,8 +109,8 @@ impl WireNode {
             }
         }
 
-        if let Some(suggestions_type) = &self.suggestions_type {
-            w.write_key(suggestions_type)?;
+        if let Some(suggestions_type) = self.suggestions_type {
+            w.write_varint(suggestions_type)?;
         }
 
         Ok(())
@@ -176,7 +176,7 @@ impl<S> WireTreeBuilder<S> {
             } => (
                 Some(name.clone()),
                 Some((argument_type.id(), argument_type.properties())),
-                custom_suggestions.as_ref().map(|_| ASK_SERVER),
+                custom_suggestions.as_ref().map(|_| SUGGESTION_ASK_SERVER),
             ),
         };
         if suggestions_type.is_some() {

@@ -6,7 +6,7 @@ use std::{io::Cursor, sync::Arc};
 
 mod config;
 mod handshake;
-mod login;
+pub(crate) mod login;
 mod play;
 mod status;
 

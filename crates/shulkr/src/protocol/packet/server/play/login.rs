@@ -22,7 +22,6 @@ pub struct LoginPacket {
     pub dimension_name: Key,
     pub game_mode: GameMode,
     pub previous_game_mode: Option<GameMode>,
-    pub is_debug: bool,
     pub is_flat: bool,
     pub death_location: Option<DeathLocation>,
     pub portal_cooldown: i32,
@@ -49,7 +48,6 @@ impl Encode for LoginPacket {
         w.write_key(&this.dimension_name)?;
         w.write_varint(this.game_mode as i32)?;
         w.write_varint(this.previous_game_mode.map_or(0, |gm| gm as i32 + 1))?;
-        w.write_bool(this.is_debug)?;
         w.write_bool(this.is_flat)?;
         w.write_option(&this.death_location, DeathLocation::encode)?;
         w.write_varint(this.portal_cooldown)?;

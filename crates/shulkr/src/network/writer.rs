@@ -1,4 +1,7 @@
-use crate::{auth::Encryptor, protocol::encode::EncodeError};
+use crate::{
+    auth::{CipherKey, Encryptor},
+    protocol::encode::EncodeError,
+};
 use aes::cipher::{BlockModeEncrypt as _, BlockSizeUser as _, KeyIvInit as _};
 use async_compression::{Level, tokio::write::ZlibEncoder};
 use std::{
@@ -31,9 +34,11 @@ where
         }
     }
 
-    pub fn set_encryption(&mut self, shared_secret: &[u8]) {
-        let encryptor = Encryptor::new_from_slices(shared_secret, shared_secret).unwrap();
-        self.cipher = Some(encryptor);
+    pub fn set_encryption(&mut self, cipher_key: &CipherKey) {
+        self.cipher = Some(Encryptor::new(
+            &cipher_key.key.into(),
+            &cipher_key.iv.into(),
+        ));
     }
 
     pub fn set_compression(&mut self, threshold: i32) {

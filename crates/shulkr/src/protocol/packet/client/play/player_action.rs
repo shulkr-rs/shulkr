@@ -42,5 +42,7 @@ pub enum PlayerDiggingState {
     DropItemStack,
     DropItem,
     ItemUpdated,
+    CancelUseItem,
     SwapItemInHand,
+    Stab,
 }
