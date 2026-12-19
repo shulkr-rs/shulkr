@@ -25,7 +25,9 @@ const COMPRESSION_THRESHOLD: i32 = 256;
 pub(crate) enum LoginPhase {
     #[default]
     Start,
-    KeyExchange { salt: i64 },
+    KeyExchange {
+        salt: i64,
+    },
     Velocity,
     Encrypting {
         keys: Box<SessionKeys>,
